@@ -64,16 +64,6 @@ if (cursor && cursorFollower) {
   });
 }
 
-/* ---- Nav Dropdown Mobile Toggle ---- */
-document.querySelectorAll('.nav-item .nav-link').forEach(link => {
-  link.addEventListener('click', (e) => {
-    if (window.innerWidth <= 768) {
-      e.preventDefault();
-      link.closest('.nav-item').classList.toggle('open');
-    }
-  });
-});
-
 /* ---- Navigation ---- */
 const nav = document.getElementById('nav');
 const navToggle = document.getElementById('navToggle');
@@ -84,17 +74,37 @@ window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
 
-// Mobile toggle
+/* ---- Nav Dropdown Mobile Toggle ----
+   手机端「系列」只负责原地展开/收起，不跳转；点具体栏目才切换到对应页面。
+   用汉堡按钮是否可见来判断手机端，避免横屏或不同机型下 innerWidth 判断失效。 */
+const isMobileNav = () => !!navToggle && getComputedStyle(navToggle).display !== 'none';
+const collapseDropdown = () => {
+  navMenu?.querySelectorAll('.nav-item.open').forEach(item => item.classList.remove('open'));
+};
+
+// Mobile toggle（关闭菜单时顺带收起下拉框）
 navToggle?.addEventListener('click', () => {
-  navToggle.classList.toggle('active');
-  navMenu.classList.toggle('open');
+  const opening = !navMenu.classList.contains('open');
+  navToggle.classList.toggle('active', opening);
+  navMenu.classList.toggle('open', opening);
+  if (!opening) collapseDropdown();
 });
 
-// Close menu on link click
+document.querySelectorAll('.nav-item > .nav-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    if (!isMobileNav()) return;   // 桌面端保持原样：悬停展开、点击跳转
+    e.preventDefault();
+    link.closest('.nav-item').classList.toggle('open');
+  });
+});
+
+// Close menu on link click（「系列」是展开开关，不算跳转，跳过它）
 navMenu?.querySelectorAll('.nav-link').forEach(link => {
+  if (link.closest('.nav-item')) return;
   link.addEventListener('click', () => {
     navToggle.classList.remove('active');
     navMenu.classList.remove('open');
+    collapseDropdown();
   });
 });
 
@@ -105,6 +115,7 @@ document.addEventListener('click', (e) => {
       !navToggle.contains(e.target)) {
     navToggle.classList.remove('active');
     navMenu.classList.remove('open');
+    collapseDropdown();
   }
 });
 
