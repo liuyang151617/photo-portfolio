@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;300;400&family=Zhi+Mang+Xing&display=swap" rel="stylesheet" />
   <!-- Performance: preload critical assets -->
-  <link rel="preload" as="image" href="../images/首页/IMG_8641_web.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="../images/首页/未标题-5_web.jpg" fetchpriority="high" />
   <link rel="dns-prefetch" href="https://images.unsplash.com" />
 </head>
 <body>
@@ -86,7 +86,7 @@
     </div>
 
     <!-- gallery--natural: 图片按原始比例完整显示，不裁切（行高不对齐是有意为之） -->
-    <!-- 图源 = images/首页/ 下的 8 张。竖图只放 1 列：该变体下格子宽度决定显示宽度，
+    <!-- 图源 = images/首页/ 下的 14 张。竖图只放 1 列：该变体下格子宽度决定显示宽度，
          2:3 竖图放进跨 2 列的槽会撑到约 950x1425px。每行 large(2col)+small(1col) 占满 3 列。 -->
     <div class="gallery gallery--natural" id="gallery">
 
@@ -106,20 +106,42 @@
         <img class="gallery-img" src="../images/首页/042468db52fa9d772ac992ceffb658fd_web.jpg" alt="042468db52fa9d772ac992ceffb658fd" loading="lazy">
       </div>
 
-      <!-- Row 3: 自然 large(2col) + 人文 small(1col,竖) → 3 cols filled -->
-      <div class="gallery-item gallery-item--large" data-category="自然">
-        <img class="gallery-img" src="../images/首页/IMG_8641_web.jpg" alt="IMG_8641" loading="lazy">
+      <!-- Row 3: 人文 large(2col) + 人文 small(1col,竖) → 3 cols filled -->
+      <div class="gallery-item gallery-item--large" data-category="人文">
+        <img class="gallery-img" src="../images/首页/5b464d8ab8cd5dd1bbb4b04449434e7f_web.jpg" alt="5b464d8ab8cd5dd1bbb4b04449434e7f" loading="lazy">
       </div>
       <div class="gallery-item" data-category="人文">
         <img class="gallery-img" src="../images/首页/e76b42fe8aa722b7500cfb729bfa89d3_web.jpg" alt="e76b42fe8aa722b7500cfb729bfa89d3" loading="lazy">
       </div>
 
-      <!-- Row 4: 人文 large(2col) + 纪实 small(1col,横) → 3 cols filled -->
-      <div class="gallery-item gallery-item--large" data-category="人文">
-        <img class="gallery-img" src="../images/首页/5b464d8ab8cd5dd1bbb4b04449434e7f_web.jpg" alt="5b464d8ab8cd5dd1bbb4b04449434e7f" loading="lazy">
+      <!-- Row 4: 纪实 large(2col) + 纪实 small(1col,竖) → 3 cols filled -->
+      <div class="gallery-item gallery-item--large" data-category="纪实">
+        <img class="gallery-img" src="../images/首页/未标题-5_web.jpg" alt="未标题-5" loading="lazy">
+      </div>
+      <div class="gallery-item" data-category="纪实">
+        <img class="gallery-img" src="../images/首页/三体_亮塔台_水印_web.jpg" alt="三体_亮塔台_水印" loading="lazy">
+      </div>
+
+      <!-- Row 5: 三张 1 列 -->
+      <div class="gallery-item" data-category="自然">
+        <img class="gallery-img" src="../images/首页/鸭子_web.jpg" alt="鸭子" loading="lazy">
+      </div>
+      <div class="gallery-item" data-category="萌宠">
+        <img class="gallery-img" src="../images/首页/4D6A0083_web.jpg" alt="4D6A0083" loading="lazy">
+      </div>
+      <div class="gallery-item" data-category="萌宠">
+        <img class="gallery-img" src="../images/首页/4D6A0430_web.jpg" alt="4D6A0430" loading="lazy">
+      </div>
+
+      <!-- Row 6: 三张 1 列 -->
+      <div class="gallery-item" data-category="人文">
+        <img class="gallery-img" src="../images/首页/0170009f7dd824afa5ef083586a88068_web.jpg" alt="0170009f7dd824afa5ef083586a88068" loading="lazy">
       </div>
       <div class="gallery-item" data-category="纪实">
         <img class="gallery-img" src="../images/首页/IMG_8335_web.jpg" alt="IMG_8335" loading="lazy">
+      </div>
+      <div class="gallery-item" data-category="纪实">
+        <img class="gallery-img" src="../images/首页/2027_web.jpg" alt="2027" loading="lazy">
       </div>
 
     </div>
